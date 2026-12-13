@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>論文ファイル名変更</title>
+<style>
+:root{
+  --bg:#fffdfb; --card:#fff; --ink:#2f211c; --muted:#7a6a62; --line:#eadfd5; --line2:#f3ebe3;
+  --accent:#a8481f; --accent-soft:#fbeee6; --accent-ink:#8a3a16;
+  --ok-bg:#e7f4ea; --ok:#1f6a35; --part-bg:#fff3d6; --part:#7d5200; --need-bg:#fde8e6; --need:#a1281c;
+  --radius:16px;
+  font-family:"Yu Gothic UI","Noto Sans JP","Hiragino Sans","Meiryo",system-ui,sans-serif;
+}
+:root[data-theme="blue"]{--bg:#fcfdff;--ink:#1b2a3d;--muted:#5d6f86;--line:#dbe3ee;--line2:#ebf0f6;--accent:#2456a6;--accent-soft:#e9f0fb;--accent-ink:#1a427f}
+:root[data-theme="green"]{--bg:#fcfefd;--ink:#1d2b24;--muted:#5b6f64;--line:#dbe6df;--line2:#ebf2ee;--accent:#2f6b4f;--accent-soft:#e8f3ed;--accent-ink:#235239}
+:root[data-theme="ink"]{--bg:#fdfdfd;--ink:#202124;--muted:#666a70;--line:#e2e3e6;--line2:#efeff1;--accent:#3a3f47;--accent-soft:#eeeff1;--accent-ink:#22262c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{max-width:1000px;margin:0 auto;padding:28px 32px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.12em;font-size:15px}
+.local{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;border:3px solid var(--accent-soft);background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+main{max-width:1000px;margin:0 auto;padding:44px 32px 80px}
+h1{font-size:44px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+.lead{margin:0 0 40px;color:var(--muted);font-size:17px}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px -14px rgba(120,70,30,.25)}
+.drop{padding:16px}
+.dropin{border:1.5px dashed #d9b9a6;border-radius:12px;min-height:262px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;transition:background .15s,border-color .15s}
+:root[data-theme="blue"] .dropin{border-color:#b6c8e3}:root[data-theme="green"] .dropin{border-color:#b5d0c2}:root[data-theme="ink"] .dropin{border-color:#c9cbd0}
+.dropin.over{background:var(--accent-soft);border-color:var(--accent)}
+.dropin svg{width:44px;height:44px;color:var(--accent);margin-bottom:14px}
+.dropin h2{margin:0 0 6px;font-size:24px}
+.dropin p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--accent);color:var(--accent-ink);border-radius:12px;padding:9px 22px;font-weight:700;font-size:15px}
+.btn:hover{background:var(--accent-soft)}
+.btn.sub{border:1px solid var(--line);color:var(--ink);padding:8px 16px;font-size:14px;border-radius:12px}
+.btn.sub:hover{background:var(--accent-soft);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:#fff}
+.btn:focus-visible,.linkbtn:focus-visible,input:focus-visible,summary:focus-visible,.exp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dropfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 8px 2px;font-size:13px;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--accent-ink);font-weight:700;font-size:14px;padding:2px 4px}
+.linkbtn:hover{text-decoration:underline}
+.format h3{margin:6px 0 20px;font-size:15px;color:var(--muted)}
+.fmt{font-weight:700;font-size:17px;line-height:1.5;color:#8c7a70}
+.fmt b{color:var(--accent)}
+.fmt .ext{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px}
+.ex{margin:22px 0 18px;font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:#6c5d55;line-height:1.7;display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding-left:12px}
+.ex span:first-child{font-family:inherit;color:var(--muted)}
+.format .note{color:var(--muted);font-size:13px;margin:0}
+.listhead{display:flex;justify-content:space-between;align-items:center;margin:48px 0 14px;gap:12px;flex-wrap:wrap}
+.listhead h2{margin:0;font-size:26px;display:flex;align-items:baseline;gap:12px}
+.count{font-size:14px;color:var(--accent);font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opt{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-right:6px}
+[hidden]{display:none!important}
+.table{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.7fr) 116px 64px;gap:0 14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line2)}
+.row.head{border-top:0;border-bottom:1px solid var(--line);font-weight:700;font-size:14px;padding:16px 18px}
+.row.head + .row{border-top:0}
+.orig{font-size:13px;color:var(--muted);word-break:break-all}
+.cand{font-weight:600;word-break:break-all;font-size:14px}
+.cand.muted{color:var(--muted);font-weight:400}
+.cand small{display:block;font-weight:400;color:var(--need);margin-top:2px}
+.badge{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:3px 10px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}.b-part{background:var(--part-bg);color:var(--part)}.b-need{background:var(--need-bg);color:var(--need)}.b-wait{background:var(--line2);color:var(--muted)}
+.tag{font-size:11px;color:var(--muted);margin-left:6px}
+.exp{background:none;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--accent-ink)}
+.exp:hover{background:var(--accent-soft)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.empty{padding:54px 20px 58px;text-align:center;color:var(--muted);font-size:14px}
+.empty i{display:block;width:34px;height:34px;border:1.5px solid #d9c6b8;border-radius:9px;margin:0 auto 18px}
+.panel{grid-column:1/-1;border-top:1px dashed var(--line);margin-top:12px;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel h4{margin:0 0 10px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.fld{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;margin-bottom:8px;font-size:13px}
+.fld label{color:var(--muted);font-weight:700}
+.fld input{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;font-size:14px}
+.fld input.warn{border-color:#d49a00}
+.hint{grid-column:2;font-size:12px;color:var(--muted);margin-top:-4px}
+.hint.w{color:var(--part)}
+dl.info{margin:0;font-size:13px;display:grid;grid-template-columns:104px 1fr;gap:5px 10px}
+dl.info dt{color:var(--muted);font-weight:700}
+dl.info dd{margin:0;word-break:break-word}
+.msgs{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.msgs li.p{color:var(--need)}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.priv{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--muted)}
+.priv summary{cursor:pointer;font-weight:600;font-size:13px}
+.priv ul{line-height:1.8;margin:12px 0 0;padding-left:20px}
+.priv code{background:var(--line2);padding:1px 6px;border-radius:5px;font-size:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#2f211c;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sr{position:absolute;left:-9999px}
+@media (max-width:800px){
+  main{padding:28px 18px 60px}.top{padding:20px 18px 14px}
+  h1{font-size:32px}.intro{grid-template-columns:1fr}
+  .row{grid-template-columns:30px 1fr auto;gap:6px 10px}
+  .row.head{display:none}
+  .row .orig{grid-column:2/-1}.row .cw{grid-column:2/-1}.row .st{grid-column:2}.row .ac{grid-column:3;justify-self:end}
+  .panel{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">論文整理</div><div class="local"><span class="dot"></span>このPCで処理</div></header>
+<main>
+  <h1>論文ファイル名変更</h1>
+  <p class="lead">医学・心理学の論文（PDF・Word）を読み取り、あとから見つけやすい名前を提案します。</p>
+
+  <section class="intro">
+    <div class="card drop">
+      <div class="dropin" id="drop">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14l6-6 6 6M22 8v20"/><path d="M10 28v6h24v-6"/></svg>
+        <h2>論文ファイルを追加</h2>
+        <p>ここにPDF・Wordをドロップ。複数まとめて選べます。</p>
+        <button class="btn" id="pick" type="button">＋ ファイルを選択</button>
+        <input type="file" id="file" class="sr" multiple accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" tabindex="-1" aria-label="論文ファイルを選択">
+      </div>
+      <div class="dropfoot"><span>日本語・英語のPDF／Word(.docx)に対応</span><button class="linkbtn" id="sample" type="button">サンプルで試す ↗</button></div>
+    </div>
+    <aside class="format">
+      <h3>命名形式</h3>
+      <div class="fmt"><b>キーワード＠</b><br>筆頭著者 雑誌略誌名 発表年 <span class="ext">.pdf</span></div>
+      <div class="ex"><span>例</span><span>ESDM long-term outcome＠Estes J Am Acad Child Adolesc Psychiatry 2015.pdf</span></div>
+      <p class="note">通常は候補名を表示するだけです。「ZIPで保存」または各行の「保存」を押したときだけ、元のファイルと同じ内容の改名コピーを作ります。元のファイルは変更しません。</p>
+    </aside>
+  </section>
+
+  <div class="listhead">
+    <h2>候補ファイル名 <span class="count" id="count">0件</span></h2>
+    <div class="btns">
+      <label class="opt"><input type="checkbox" id="dupOpt" checked> 同じ名前は年の後に a・b・c を付ける</label>
+      <button class="btn sub" id="copyAll" type="button" disabled>名前だけコピー</button>
+      <button class="btn sub" id="zip" type="button" disabled>↓ ZIPで保存</button>
+    </div>
+  </div>
+  <div class="table" id="table" role="table" aria-label="候補ファイル名の一覧"></div>
+
+  <details class="priv">
+    <summary>▶ 書誌情報の確認とプライバシー</summary>
+    <ul>
+      <li>ファイルはこのPC上のサーバー（<code>127.0.0.1</code>）だけに送られ、外部へアップロードされません。PDF本文・Wordの内容は外部サービスに送りません。</li>
+      <li>書誌情報の確認のため、本文から読み取った<b>DOIまたは題名</b>だけを Crossref と PubMed / NLM Catalog に照会します。確認できた項目だけを採用し、推測では埋めません。</li>
+      <li>キーワードは題名から作る<b>自動案</b>です（編集できます）。環境変数 <code>ANTHROPIC_API_KEY</code> またはフォルダ内の <code>anthropic_api_key.txt</code> があれば、題名と抄録だけをClaudeに送ってキーワードを作ります。</li>
+      <li>確認状況：<b>確認済み</b>＝本文と書誌データベースの題名が一致し、略誌名も確認できた／<b>一部未確認</b>＝論文は特定できたが略誌名などが未確認／<b>要確認</b>＝著者・雑誌・年のいずれかを確認できていない（手入力で補えます）。</li>
+      <li>日本語誌の略誌名は <code>journals_ja.json</code> の対応表だけを使います。表にない誌名は正式誌名のまま「一部未確認」にします。</li>
+    </ul>
+  </details>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+"use strict";
+const qs=new URLSearchParams(location.search);
+const theme=qs.get("theme"); if(theme) document.documentElement.dataset.theme=theme;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rows=[]; let seq=0;
+const FIELDS=["keyword","author","journal","year"];
+
+/* ---------- 名前の組み立て ---------- */
+const clean=s=>String(s||"").replace(/[\\\/:*?"<>|＠@]/g," ").replace(/[\r\n\t]+/g," ").replace(/\s+/g," ").trim();
+function parts(r){
+  return {kw:clean(r.f.keyword), au:clean(r.f.author).replace(/\.+$/,""), jn:clean(r.f.journal).replace(/\./g,"").replace(/\s+/g," ").trim(), yr:clean(r.f.year)};
+}
+function complete(r){const p=parts(r);return !!(p.kw&&p.au&&p.jn&&/^\d{4}[a-z]?$/.test(p.yr));}
+function baseName(r){const p=parts(r);return `${p.kw}＠${p.au} ${p.jn} ${p.yr}`;}
+function finalNames(){
+  const on=$("#dupOpt").checked, map={};
+  rows.forEach(r=>{r.suffix="";if(r.st==="done"&&complete(r)){(map[baseName(r).toLowerCase()+r.ext]??=[]).push(r);}});
+  if(on) Object.values(map).forEach(g=>{if(g.length>1&&/^\d{4}$/.test(parts(g[0]).yr)) g.forEach((r,i)=>r.suffix="abcdefghijklmnopqrstuvwxyz"[i]||"");});
+  rows.forEach(r=>{r.name=(r.st==="done"&&complete(r))?(baseName(r)+r.suffix+r.ext).replace(/\.+(?=\.\w+$)/,""):"";});
+}
+function warnings(r){
+  const w=[],p=parts(r);
+  const n=[...p.kw].length; if(p.kw&&(n<10||n>45)) w.push(`キーワードは10〜45文字が目安です（現在${n}文字）`);
+  const t=p.kw?p.kw.split(" ").length:0; if(p.kw&&(t<2||t>5)) w.push(`キーワードは2〜5語が目安です（現在${t}語）`);
+  if(r.name&&[...r.name].length>120) w.push(`ファイル名が120文字を超えています（${[...r.name].length}文字）`);
+  if(r.suffix) w.push("同じ名前の論文があるため、年の後に「"+r.suffix+"」を付けました（キーワードを変えて区別することもできます）");
+  return w;
+}
+
+/* ---------- 解析 ---------- */
+const queue=[]; let active=0;
+function enqueue(r){queue.push(r);pump();}
+function pump(){
+  while(active<2&&queue.length){
+    const r=queue.shift(); active++;
+    fetch("/api/analyze",{method:"POST",headers:{"X-Filename":encodeURIComponent(r.file.name)},body:r.file})
+      .then(x=>{if(!x.ok)throw new Error("HTTP "+x.status);return x.json();})
+      .then(res=>applyResult(r,res))
+      .catch(e=>{r.st="error";r.err=(location.protocol==="file:")?"サーバーが起動していません。起動.bat から開いてください。":"サーバーに接続できませんでした。起動.bat のウィンドウが開いているか確認してください。";})
+      .finally(()=>{active--;refresh(true);pump();});
+  }
+}
+function applyResult(r,res){
+  r.st="done"; r.res=res;
+  r.f={keyword:res.keyword||"",author:res.author||"",journal:res.journal_abbr||"",year:res.year||""};
+  r.f0={...r.f}; r.status=res.status||"要確認";
+  r.checked=r.status!=="要確認";
+  if(r.status==="要確認"&&res.problems?.length) r.open=true;
+}
+
+/* ---------- 描画 ---------- */
+const BADGE={"確認済み":"b-ok","一部未確認":"b-part","要確認":"b-need"};
+function rowHtml(r){
+  const open=r.open;
+  let cand,st,ac="";
+  if(r.st==="pending"){cand=`<div class="cand muted"><span class="spin"></span>読み取り中…</div>`;st=`<span class="badge b-wait">待機中</span>`;}
+  else if(r.st==="error"){cand=`<div class="cand muted">${esc(r.err)}</div>`;st=`<span class="badge b-need">エラー</span>`;ac=`<button class="exp" data-a="rm" type="button">削除</button>`;}
+  else{
+    const ok=!!r.name;
+    cand=`<div class="cand ${ok?"":"muted"}" data-c>${ok?esc(r.name):"（候補を作れません。右の「編集」で入力してください）"}</div>`;
+    st=`<span class="badge ${BADGE[r.status]}">${r.status}</span><span class="tag" data-ed ${r.edited?"":"hidden"}>編集済</span>${r.sample?'<span class="tag">サンプル</span>':""}`;
+    ac=`<button class="exp" data-a="toggle" type="button" aria-expanded="${open}">${open?"閉じる":"編集"}</button>`;
+  }
+  const dis=(r.st!=="done"||!r.name||r.sample)?"disabled":"";
+  return `<div class="row" data-id="${r.id}" role="row">
+    <div><input type="checkbox" data-a="chk" aria-label="保存対象にする" ${r.checked&&!dis?"checked":""} ${dis}></div>
+    <div class="orig">${esc(r.file?.name||r.orig)}</div>
+    <div class="cw">${cand}</div><div class="st">${st}</div><div class="ac">${ac}</div>
+    ${open&&r.st==="done"?panelHtml(r):""}
+  </div>`;
+}
+function panelHtml(r){
+  const x=r.res||{}, dl=[];
+  const add=(k,v)=>{if(v)dl.push(`<dt>${k}</dt><dd>${v}</dd>`)};
+  add("正式論文題名",esc(x.title)); add("採用キーワード",esc(r.f.keyword)+(x.keyword_basis?`（${esc(x.keyword_basis)}）`:""));
+  add("筆頭著者",esc(x.author)); add("正式雑誌名",esc(x.journal_full)); add("使用した略誌名",esc(x.journal_abbr)+(x.abbr_source?`（${esc(x.abbr_source)}）`:""));
+  add("発表年",esc(x.year)); add("DOI",esc(x.doi)); add("PMID",esc(x.pmid));
+  const msgs=[...(x.problems||[]).map(m=>`<li class="p">${esc(m)}</li>`),...(x.notes||[]).map(m=>`<li>${esc(m)}</li>`)].join("");
+  const inp=(k,lbl,ph)=>`<div class="fld"><label for="f${r.id}${k}">${lbl}</label><input id="f${r.id}${k}" data-f="${k}" value="${esc(r.f[k])}" placeholder="${ph}" autocomplete="off" spellcheck="false"><div class="hint" data-h="${k}"></div></div>`;
+  return `<div class="panel">
+    <div><h4>ファイル名を編集</h4>
+      ${inp("keyword","キーワード","例: ESDM long-term outcome")}${inp("author","筆頭著者（姓のみ）","例: Estes")}${inp("journal","雑誌略誌名","例: J Am Acad Child Adolesc Psychiatry")}${inp("year","発表年","例: 2015")}
+      <div class="pbtns">
+        <button class="btn sub" data-a="copy1" type="button">この名前をコピー</button>
+        <button class="btn sub" data-a="save1" type="button" ${r.sample?"disabled":""}>↓ この1件を保存（改名コピー）</button>
+        <button class="btn sub" data-a="reset" type="button">自動案に戻す</button>
+      </div>
+    </div>
+    <div><h4>確認した書誌情報</h4><dl class="info">${dl.join("")||"<dt>—</dt><dd>確認できた情報がありません</dd>"}</dl>${msgs?`<ul class="msgs">${msgs}</ul>`:""}<ul class="msgs" data-w></ul></div>
+  </div>`;
+}
+function renderAll(){
+  finalNames();
+  const t=$("#table");
+  if(!rows.length){t.innerHTML=`<div class="row head" role="row"><div></div><div>元のファイル名</div><div>候補ファイル名</div><div>確認状況</div><div></div></div><div class="empty"><i></i>ファイルを追加すると、候補ファイル名がここに表示されます。</div>`;}
+  else{
+    t.innerHTML=`<div class="row head" role="row"><div><input type="checkbox" id="all" aria-label="すべて選択"></div><div>元のファイル名</div><div>候補ファイル名</div><div>確認状況</div><div></div></div>`+rows.map(rowHtml).join("");
+  }
+  rows.forEach(patchPanel);
+  summary();
+}
+function patchPanel(r){
+  const el=document.querySelector(`.row[data-id="${r.id}"]`); if(!el||!r.open) return;
+  const w=warnings(r), ul=el.querySelector("[data-w]"); if(ul) ul.innerHTML=w.map(m=>`<li>${esc(m)}</li>`).join("");
+  const p=parts(r);
+  const hint=(k,msg,bad)=>{const h=el.querySelector(`[data-h="${k}"]`),i=el.querySelector(`[data-f="${k}"]`);if(!h)return;h.textContent=msg||"";h.className="hint"+(bad?" w":"");i.classList.toggle("warn",!!bad);};
+  const n=[...p.kw].length; hint("keyword",p.kw?`${n}文字／${p.kw.split(" ").length}語（目安 10〜45文字・2〜5語）`:"",p.kw&&(n<10||n>45));
+  hint("year",p.yr&&!/^\d{4}[a-z]?$/.test(p.yr)?"西暦4桁で入力してください":"",p.yr&&!/^\d{4}[a-z]?$/.test(p.yr));
+}
+function summary(){
+  const ready=rows.filter(r=>r.st==="done"&&r.name);
+  const sel=ready.filter(r=>r.checked&&!r.sample);
+  $("#count").textContent=rows.length+"件";
+  $("#copyAll").disabled=!ready.length;
+  $("#zip").disabled=!sel.length;
+  $("#zip").textContent="↓ ZIPで保存"+(sel.length?`（${sel.length}件）`:"");
+  const all=$("#all"); if(all){const sel2=ready.filter(r=>!r.sample);all.checked=!!sel2.length&&sel2.every(r=>r.checked);all.disabled=!sel2.length;}
+}
+function refresh(full){ if(full){renderAll();return;} finalNames(); rows.forEach(r=>{const el=document.querySelector(`.row[data-id="${r.id}"] [data-c]`);if(el){el.textContent=r.name||"（候補を作れません。右の「編集」で入力してください）";el.classList.toggle("muted",!r.name);}const cb=document.querySelector(`.row[data-id="${r.id}"] [data-a="chk"]`);if(cb){cb.disabled=!r.name||r.sample;if(cb.disabled)r.checked=false;cb.checked=r.checked&&!cb.disabled;}patchPanel(r);}); summary(); }
+
+/* ---------- 操作 ---------- */
+const tbl=$("#table");
+tbl.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]"); if(!b) return;
+  const id=b.closest(".row")?.dataset.id; const r=rows.find(x=>x.id==id);
+  const a=b.dataset.a;
+  if(a==="toggle"){r.open=!r.open;renderAll();if(r.open)document.querySelector(`.row[data-id="${r.id}"] [data-f="keyword"]`)?.focus();}
+  else if(a==="rm"){rows.splice(rows.indexOf(r),1);renderAll();}
+  else if(a==="chk"){r.checked=b.checked;summary();}
+  else if(a==="copy1"){copy([r.name]);}
+  else if(a==="save1"){saveFiles([r],false);}
+  else if(a==="reset"){r.f={...r.f0};r.edited=false;renderAll();}
+});
+tbl.addEventListener("change",e=>{
+  if(e.target.id==="all"){const v=e.target.checked;rows.forEach(r=>{if(r.st==="done"&&r.name&&!r.sample)r.checked=v;});renderAll();}
+});
+tbl.addEventListener("input",e=>{
+  const k=e.target.dataset.f; if(!k) return;
+  const r=rows.find(x=>x.id==e.target.closest(".row").dataset.id);
+  r.f[k]=e.target.value; r.edited=FIELDS.some(f=>r.f[f]!==r.f0[f]);
+  const wasComplete=!!r.name; finalNames();
+  if(!wasComplete&&r.name) r.checked=true;
+  refresh(false);
+  const ed=document.querySelector(`.row[data-id="${r.id}"] [data-ed]`); if(ed) ed.hidden=!r.edited;
+});
+
+function addFiles(list){
+  const ok=[],bad=[];
+  [...list].forEach(f=>{
+    if(!/\.(pdf|docx|doc)$/i.test(f.name)){bad.push(f.name);return;}
+    if(rows.some(r=>r.file&&r.file.name===f.name&&r.file.size===f.size)) return;
+    const r={id:++seq,file:f,ext:(f.name.match(/\.(pdf|docx|doc)$/i)[0]).toLowerCase(),st:"pending",f:{keyword:"",author:"",journal:"",year:""},f0:{},checked:false,open:false,edited:false,name:"",suffix:""};
+    if(r.ext===".doc") r.ext=".doc";
+    rows.push(r); ok.push(r);
+  });
+  if(bad.length) toast("PDFまたはWord以外は追加できません: "+bad.slice(0,2).join("、")+(bad.length>2?" ほか":""));
+  renderAll(); ok.forEach(enqueue);
+}
+const drop=$("#drop");
+$("#pick").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{addFiles(e.target.files);e.target.value="";};
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+addEventListener("dragover",e=>e.preventDefault()); addEventListener("drop",e=>{e.preventDefault();});
+
+$("#sample").onclick=()=>{
+  const S=[
+    ["download (3).pdf","確認済み","ESDM long-term outcome","Estes","J Am Acad Child Adolesc Psychiatry","2015"],
+    ["paper_final_v2.pdf","確認済み","caregiver interv neuro dev dis","Ge","Prim Health Care Res Dev","2022"],
+    ["新規 文書.pdf","確認済み","てんかん新分類 抗てんかん薬","中川","脳と発達","2019"],
+    ["scan0412.pdf","要確認","ASD school CBT","","",""],
+  ];
+  S.forEach(s=>{const r={id:++seq,orig:s[0],ext:".pdf",st:"done",sample:true,status:s[1],checked:false,open:false,edited:false,suffix:"",
+    f:{keyword:s[2],author:s[3],journal:s[4],year:s[5]},res:{title:"（サンプル表示です。実際のファイルは読み取っていません）",problems:s[1]==="要確認"?["筆頭著者・雑誌名・発表年を確認できません。論文のタイトルページを見て入力してください。"]:[],notes:[]}};
+    r.f0={...r.f}; rows.push(r);});
+  renderAll(); toast("サンプルを表示しました（実ファイルではないため保存はできません）");
+};
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200);}
+async function copy(names){
+  const text=names.join("\n");
+  try{await navigator.clipboard.writeText(text);}catch{const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}
+  toast(names.length+"件の名前をコピーしました");
+}
+$("#copyAll").onclick=()=>{
+  const sel=rows.filter(r=>r.st==="done"&&r.name&&r.checked); const use=sel.length?sel:rows.filter(r=>r.st==="done"&&r.name);
+  copy(use.map(r=>r.name));
+};
+
+/* ---------- 保存（改名コピー） ---------- */
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function makeZip(entries){
+  const enc=new TextEncoder(),chunks=[],central=[];let off=0;const d=new Date();
+  const time=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),date=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  entries.forEach(e=>{
+    const nb=enc.encode(e.name),crc=crc32(e.data),sz=e.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,time,true);lh.setUint16(12,date,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nb.length,true);lh.setUint16(28,0,true);
+    chunks.push(new Uint8Array(lh.buffer),nb,e.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,time,true);ch.setUint16(14,date,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer),nb);
+    off+=30+nb.length+sz;
+  });
+  let cs=0;central.forEach(c=>cs+=c.length);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+async function saveFiles(list,asZip){
+  list=list.filter(r=>r.file&&r.name&&!r.sample);
+  if(!list.length) return;
+  if(!asZip&&list.length===1){dl(list[0].file,list[0].name);toast("改名コピーを保存しました（元のファイルは変更していません）");return;}
+  const used=new Set(),entries=[];
+  for(const r of list){
+    let n=r.name,i=2;while(used.has(n.toLowerCase())){n=r.name.replace(/(\.\w+)$/,` (${i++})$1`);}used.add(n.toLowerCase());
+    entries.push({name:n,data:new Uint8Array(await r.file.arrayBuffer())});
+  }
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  dl(makeZip(entries),`論文ファイル名変更_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.zip`);
+  toast(entries.length+"件の改名コピーをZIPにまとめました（元のファイルは変更していません）");
+}
+$("#zip").onclick=()=>saveFiles(rows.filter(r=>r.st==="done"&&r.name&&r.checked),true);
+
+$("#dupOpt").onchange=()=>{finalNames();rows.forEach(r=>{if(!r.name)r.checked=false;});renderAll();};
+
+renderAll();
+})();
+</script>
+</body>
+</html>
