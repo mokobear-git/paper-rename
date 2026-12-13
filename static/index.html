@@ -145,13 +145,13 @@ dl.info dd{margin:0;word-break:break-word}
 
   <details class="priv">
     <summary>▶ 書誌情報の確認とプライバシー</summary>
-    <ul>
+    <ul><!--PRIV-->
       <li>ファイルはこのPC上のサーバー（<code>127.0.0.1</code>）だけに送られ、外部へアップロードされません。PDF本文・Wordの内容は外部サービスに送りません。</li>
       <li>書誌情報の確認のため、本文から読み取った<b>DOIまたは題名</b>だけを Crossref と PubMed / NLM Catalog に照会します。確認できた項目だけを採用し、推測では埋めません。</li>
       <li>キーワードは題名から作る<b>自動案</b>です（編集できます）。環境変数 <code>ANTHROPIC_API_KEY</code> またはフォルダ内の <code>anthropic_api_key.txt</code> があれば、題名と抄録だけをClaudeに送ってキーワードを作ります。</li>
       <li>確認状況：<b>確認済み</b>＝本文と書誌データベースの題名が一致し、略誌名も確認できた／<b>一部未確認</b>＝論文は特定できたが略誌名などが未確認／<b>要確認</b>＝著者・雑誌・年のいずれかを確認できていない（手入力で補えます）。</li>
       <li>日本語誌の略誌名は <code>journals_ja.json</code> の対応表だけを使います。表にない誌名は正式誌名のまま「一部未確認」にします。</li>
-    </ul>
+    <!--/PRIV--></ul>
   </details>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -190,15 +190,19 @@ function warnings(r){
 }
 
 /* ---------- 解析 ---------- */
+// Web版(docs/)では analyze-local.js が window.analyzeLocal を定義し、ブラウザ内で解析する。
+// ローカル版は同じPC上のサーバー(/api/analyze)で解析する。
+const analyzeFile=f=>window.analyzeLocal?window.analyzeLocal(f):
+  fetch("/api/analyze",{method:"POST",headers:{"X-Filename":encodeURIComponent(f.name)},body:f})
+    .then(x=>{if(!x.ok)throw new Error("HTTP "+x.status);return x.json();});
 const queue=[]; let active=0;
 function enqueue(r){queue.push(r);pump();}
 function pump(){
   while(active<2&&queue.length){
     const r=queue.shift(); active++;
-    fetch("/api/analyze",{method:"POST",headers:{"X-Filename":encodeURIComponent(r.file.name)},body:r.file})
-      .then(x=>{if(!x.ok)throw new Error("HTTP "+x.status);return x.json();})
+    analyzeFile(r.file)
       .then(res=>applyResult(r,res))
-      .catch(e=>{r.st="error";r.err=(location.protocol==="file:")?"サーバーが起動していません。起動.bat から開いてください。":"サーバーに接続できませんでした。起動.bat のウィンドウが開いているか確認してください。";})
+      .catch(e=>{r.st="error";r.err=window.analyzeLocal?("読み取りに失敗しました: "+(e&&e.message||e)):((location.protocol==="file:")?"サーバーが起動していません。起動.bat から開いてください。":"サーバーに接続できませんでした。起動.bat のウィンドウが開いているか確認してください。");})
       .finally(()=>{active--;refresh(true);pump();});
   }
 }
